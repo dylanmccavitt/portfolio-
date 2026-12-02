@@ -5,7 +5,9 @@ import react from '@astrojs/react';
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: vercel(),
+  // Vercel Web Analytics: page views only. The script and its endpoint are
+  // same-origin (`/_vercel/insights/*`), so the CSP in `vercel.json` needs no change.
+  adapter: vercel({ webAnalytics: { enabled: true } }),
   integrations: [react()],
   // Canonical origin — drives `Astro.site`, the `<link rel="canonical">` in the
   // layouts, and the absolute URLs in `src/pages/sitemap.xml.ts` (#25).
